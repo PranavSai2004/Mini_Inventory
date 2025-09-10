@@ -45,6 +45,7 @@ export default function AuthPage() {
         } else {
           navigate("/user");
         }
+        setError(""); // Clear any previous errors on success
       } else {
         // Validate form data
         if (!form.name || !form.email || !form.password) {
@@ -70,6 +71,7 @@ export default function AuthPage() {
         alert("Signup successful! Please login.");
         setIsLogin(true);
         setForm({ email: "", password: "", name: "" });
+        setError(""); // Clear any previous errors on success
       }
     } catch (err) {
       console.error("Authentication error:", err);

@@ -15,6 +15,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.send('Backend is running!');
+});
+
 // Routes
 app.use("/api/products", productRoutes);
 app.use("/api/transactions", transactionRoutes);
@@ -28,4 +32,16 @@ mongoose
   .catch((err) => console.log("MongoDB connection error:", err));
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+const server = app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+process.on('unhandledRejection', (err, promise) => {
+  console.error(`Logged Error: ${err.message}`);
+  // close server & exit process
+  server.close(() => process.exit(1));
+});
+
+process.on('uncaughtException', (err) => {
+  console.error(`Uncaught Exception: ${err.message}`);
+  // close server & exit process
+  server.close(() => process.exit(1));
+});

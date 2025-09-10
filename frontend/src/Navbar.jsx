@@ -20,7 +20,7 @@ export default function Navbar() {
         <Link to="/" style={{ marginLeft: "12px", color: "#fff" }}>Catalog</Link>
         {user?.role === "admin" && <Link to="/admin" style={{ marginLeft: "12px", color: "#fff" }}>Admin</Link>}
         {user && <Link to="/orders" style={{ marginLeft: "12px", color: "#fff" }}>My Orders</Link>}
-        <Link to="/cart" style={{ marginLeft: "12px", color: "#fff" }}>Cart</Link>
+        <Link to="/cart" style={{ marginLeft: "12px", color: "#fff", background: "#8B0000", padding: "8px 15px", borderRadius: "6px", textDecoration: "none", fontWeight: "bold" }}>Cart</Link>
 
         {!user ? (
           <>

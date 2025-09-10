@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import API from "./utils/api";
 import AdminProductForm from "./AdminProductForm";
 import { motion } from "framer-motion";
+
 import { logout } from "./auth";
 
 export default function AdminDashboard() {
@@ -66,6 +67,8 @@ export default function AdminDashboard() {
         editingProduct={editingProduct}
         setEditingProduct={setEditingProduct}
       />
+
+
 
       <h3 className="text-xl font-semibold mb-4 mt-8">Products</h3>
       {loading ? (

@@ -91,3 +91,4 @@ frontend/dist/
 # Backend specific
 backend/.env
 backend/logs/
+.vercel

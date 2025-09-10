@@ -1,51 +1,22 @@
 import express from "express";
-import Product from "../models/Product.js";
+import { createProduct, deleteProduct, getProduct, listProducts, lowStock, updateProduct } from "../controllers/productController.js";
+import { protect } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // Get all products
-router.get("/", async (req, res) => {
-  try {
-    const products = await Product.find();
-    res.json(products);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+router.get("/", protect, listProducts);
 
 // Add product (admin)
-router.post("/", async (req, res) => {
-  try {
-    const newProduct = new Product(req.body);
-    await newProduct.save();
-    res.json(newProduct);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
+router.post("/", protect, createProduct);
 
 // Update product (admin)
-router.put("/:id", async (req, res) => {
-  try {
-    const updatedProduct = await Product.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
-    res.json(updatedProduct);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
+router.put("/:id", protect, updateProduct);
 
 // Delete product (admin)
-router.delete("/:id", async (req, res) => {
-  try {
-    await Product.findByIdAndDelete(req.params.id);
-    res.json({ message: "Product deleted successfully" });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+router.delete("/:id", protect, deleteProduct);
+
+// Get product statistics for visualization
+
 
 export default router;

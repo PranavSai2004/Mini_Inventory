@@ -6,6 +6,7 @@ export default function AdminProductForm({ fetchProducts, editingProduct, setEdi
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("");
+  const [category, setCategory] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -13,16 +14,17 @@ export default function AdminProductForm({ fetchProducts, editingProduct, setEdi
       setName(editingProduct.name);
       setPrice(editingProduct.price);
       setStock(editingProduct.stock);
+      setCategory(editingProduct.category);
     } else {
-      setName(""); setPrice(""); setStock("");
+      setName(""); setPrice(""); setStock(""); setCategory("");
     }
   }, [editingProduct]);
 
   const submit = async (e) => {
     e.preventDefault();
-    if (!name || !price || !stock) return alert("All fields are required");
+    if (!name || !price || !stock || !category) return alert("All fields are required");
 
-    const payload = { name, price: Number(price), stock: Number(stock) };
+    const payload = { name, price: Number(price), stock: Number(stock), category };
     setIsSubmitting(true);
 
     try {
@@ -33,7 +35,7 @@ export default function AdminProductForm({ fetchProducts, editingProduct, setEdi
         await API.post("/products", payload);
       }
       fetchProducts();
-      setName(""); setPrice(""); setStock("");
+      setName(""); setPrice(""); setStock(""); setCategory("");
     } catch (err) {
       console.error(err);
       alert("Failed to save product");
@@ -86,6 +88,16 @@ export default function AdminProductForm({ fetchProducts, editingProduct, setEdi
             type="number" 
             value={stock} 
             onChange={(e) => setStock(e.target.value)} 
+            required 
+          />
+        </div>
+        
+        <div className="form-row">
+          <label>Category</label>
+          <input 
+            placeholder="Enter product category" 
+            value={category} 
+            onChange={(e) => setCategory(e.target.value)} 
             required 
           />
         </div>

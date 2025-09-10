@@ -3,6 +3,7 @@ import { setAuth, clearAuth } from "./utils/auth";
 
 // Login API call
 export async function login(credentials) {
+  console.log("Attempting login with credentials:", credentials);
   const response = await fetch("http://localhost:5000/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -15,6 +16,7 @@ export async function login(credentials) {
   }
 
   const data = await response.json();
+  console.log("Login response data:", data);
   // Store auth data in localStorage
   setAuth(data.token, data.user);
   return data; // returns { token, user: { id, name, email, role } }
@@ -24,6 +26,7 @@ export async function login(credentials) {
 export async function signup(userData) {
   try {
     console.log("Sending signup request to backend:", userData);
+    console.log("Signup request URL: http://localhost:5000/api/auth/signup");
     
     const response = await fetch("http://localhost:5000/api/auth/signup", {
       method: "POST",
@@ -33,7 +36,8 @@ export async function signup(userData) {
 
     console.log("Signup response status:", response.status);
     
-    const data = await response.json().catch(() => {
+    const data = await response.json().catch((err) => {
+      console.error("Failed to parse response:", err);
       console.error("Failed to parse response");
       throw new Error("Server response was not in the expected format");
     });
@@ -48,6 +52,7 @@ export async function signup(userData) {
     }
 
     console.log("Signup success:", data);
+    console.log("Full signup response:", response);
     return data;
   } catch (error) {
     console.error("Signup exception:", error);

@@ -1,3 +1,4 @@
+// server.js
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -11,8 +12,27 @@ import orderRoutes from "./routes/orderRoutes.js";
 dotenv.config();
 const app = express();
 
-// Middleware
-app.use(cors());
+// ✅ Allowed origins
+const allowedOrigins = [
+  "http://localhost:3000", // local frontend
+  "https://your-frontend.vercel.app" // deployed frontend (replace with actual URL)
+];
+
+// ✅ Configure CORS
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      // Allow requests with no origin (like Postman) or from allowed list
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 // Test route
@@ -32,7 +52,7 @@ mongoose
   .then(() => console.log("✅ MongoDB Atlas connected"))
   .catch((err) => {
     console.error("❌ MongoDB connection error:", err.message);
-    process.exit(1); // Exit if DB connection fails
+    process.exit(1);
   });
 
 // Server

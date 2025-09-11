@@ -13,23 +13,13 @@ dotenv.config();
 const app = express();
 
 // ✅ Allowed origins
-const allowedOrigins = [
-  "http://localhost:3000", // local frontend
-  "https://mini-inventory-git-main-pranav-sai-katakams-projects.vercel.app" // deployed frontend
-];
-
-// ✅ Configure CORS
 app.use(cors({
-  origin: function(origin, callback) {
-    // allow requests with no origin (like Postman)
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new Error(`CORS policy does not allow access from ${origin}`));
-  },
+  origin: "*",
   credentials: true,
   methods: ["GET","POST","PUT","DELETE","OPTIONS"],
-  allowedHeaders: ["Content-Type","Authorization"]
+  allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 
 app.use(express.json());
 

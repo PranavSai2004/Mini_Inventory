@@ -1,7 +1,8 @@
 // src/AuthPage.jsx
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { login, signup } from "./auth";
+import { login, signup, logout, isAuthenticated, getCurrentUser, getUserRole } from "./utils/auth";
+
 import { motion } from "framer-motion";
 
 export default function AuthPage() {
@@ -36,8 +37,11 @@ export default function AuthPage() {
           return;
         }
 
-        const res = await login(form);
-        localStorage.setItem("token", res.token);
+        // Inside handleSubmit (login part)
+const res = await login(form.email, form.password);
+localStorage.setItem("token", res.token);
+localStorage.setItem("user", JSON.stringify(res.user)); // 🔑 Needed for getCurrentUser()
+
 
         // Redirect based on role
         if (res.user.role === "admin") {
@@ -67,8 +71,11 @@ export default function AuthPage() {
         const userData = { ...form, role: isAdmin ? "admin" : "user" };
         console.log("Sending signup data:", userData);
         
-        await signup(userData);
+        await signup(userData.name, userData.email, userData.password, userData.role);
+
         alert("Signup successful! Please login.");
+        localStorage.setItem("user", JSON.stringify(res.user));
+
         setIsLogin(true);
         setForm({ email: "", password: "", name: "" });
         setError(""); // Clear any previous errors on success

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
-import { saveUser } from "./auth";
+import { login, signup, logout, isAuthenticated, getCurrentUser, getUserRole } from "./utils/auth";
+
 
 export default function Login({ setUser }) {
   const [username, setUsername] = useState("");

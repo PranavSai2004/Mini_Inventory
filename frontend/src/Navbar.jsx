@@ -1,6 +1,7 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { getCurrentUser, clearAuth } from "./utils/auth";
+import { login, signup, logout, isAuthenticated, getCurrentUser, getUserRole } from "./utils/auth";
+
 
 export default function Navbar() {
   const navigate = useNavigate();

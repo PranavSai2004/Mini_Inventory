@@ -1,7 +1,8 @@
 import API from "./utils/api";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { logout } from "./auth";
+import { login, signup, logout, isAuthenticated, getCurrentUser, getUserRole } from "./utils/auth";
+
 import React, { useState, useEffect } from "react";
 
 export default function Cart() {

@@ -1,7 +1,9 @@
 // src/components/ProtectedRoute.jsx
 import React, { useEffect } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
-import { isAuthenticated, getUserRole } from '../auth';
+import { login, signup, logout, isAuthenticated, getCurrentUser, getUserRole } from "../utils/auth";
+
+
 
 const ProtectedRoute = ({ children, requiredRole }) => {
   const location = useLocation();

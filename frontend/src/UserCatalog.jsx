@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import API from "./utils/api";
-import { getCurrentUser } from "./utils/auth";
+import { login, signup, logout, isAuthenticated, getCurrentUser, getUserRole } from "./utils/auth";
+
 
 export default function UserCatalog(){
   const [products, setProducts] = useState([]);

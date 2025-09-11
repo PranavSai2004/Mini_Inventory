@@ -7,7 +7,8 @@ import AdminDashboard from "./AdminDashboard";
 import UserDashboard from "./UserDashboard";
 import Cart from "./Cart";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { isAuthenticated, getUserRole } from "./auth";
+import { login, signup, logout, isAuthenticated, getCurrentUser, getUserRole } from "./utils/auth";
+
 
 function App() {
   return (

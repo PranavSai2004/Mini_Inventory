@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import API from "./utils/api";
 import AdminProductForm from "./AdminProductForm";
 import { motion } from "framer-motion";
-
-import { logout } from "./auth";
+import { logout } from "./utils/auth";
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState([]);
@@ -14,9 +13,9 @@ export default function AdminDashboard() {
     setLoading(true);
     try {
       const res = await API.get("/products");
-      setProducts(res.data);
+      setProducts(Array.isArray(res.data) ? res.data : res.data.products || []);
     } catch (err) {
-      console.error(err);
+      console.error("Fetch products error:", err);
       alert("Failed to fetch products");
     } finally {
       setLoading(false);
@@ -40,21 +39,16 @@ export default function AdminDashboard() {
 
   const handleLogout = () => {
     logout();
+    window.location.href = "/auth";
   };
 
-  // Animation variants
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { duration: 0.5 } }
   };
 
   return (
-    <motion.div 
-      className="container fade-in"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-    >
+    <motion.div className="container fade-in" variants={containerVariants} initial="hidden" animate="visible">
       <div className="nav">
         <h1 className="text-xl font-bold">MINI - INVENTORY</h1>
         <button onClick={handleLogout} className="button danger">Logout</button>
@@ -67,8 +61,6 @@ export default function AdminDashboard() {
         editingProduct={editingProduct}
         setEditingProduct={setEditingProduct}
       />
-
-
 
       <h3 className="text-xl font-semibold mb-4 mt-8">Products</h3>
       {loading ? (
@@ -83,34 +75,22 @@ export default function AdminDashboard() {
               <th>Price</th>
               <th>Stock</th>
               <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {products.map((product) => (
-            <tr key={product._id}>
-              <td>{product.name}</td>
-              <td>${product.price}</td>
-              <td className={product.stock < 10 ? "low-stock" : ""}>
-                {product.stock}
-              </td>
-              <td>
-                <button
-                  onClick={() => setEditingProduct(product)}
-                  className="button"
-                >
-                  Edit
-                </button>
-                <button
-                  onClick={() => deleteProduct(product._id)}
-                  className="button danger"
-                >
-                  Delete
-                </button>
-              </td>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {products.map((product) => (
+              <tr key={product._id}>
+                <td>{product.name}</td>
+                <td>${product.price}</td>
+                <td className={product.stock < 10 ? "low-stock" : ""}>{product.stock}</td>
+                <td>
+                  <button onClick={() => setEditingProduct(product)} className="button">Edit</button>
+                  <button onClick={() => deleteProduct(product._id)} className="button danger">Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       )}
     </motion.div>
   );

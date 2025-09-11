@@ -14,22 +14,26 @@ const app = express();
 
 // ✅ Allowed origins
 const allowedOrigins = [
-  "http://localhost:3000", // local frontend
-  "https://your-frontend.vercel.app" // deployed frontend (replace with actual URL)
+  "http://localhost:3000", // Local frontend
+  "https://mini-inventory-project.vercel.app" // Replace with your actual deployed frontend URL
 ];
 
 // ✅ Configure CORS
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests with no origin (like Postman) or from allowed list
-      if (!origin || allowedOrigins.includes(origin)) {
+      // Allow requests with no origin (like Postman or curl)
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
-        callback(new Error("Not allowed by CORS"));
+        callback(new Error(`CORS policy does not allow access from ${origin}`));
       }
     },
-    credentials: true,
+    credentials: true, // allow cookies if needed
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], // explicitly allow methods
+    allowedHeaders: ["Content-Type", "Authorization"], // explicitly allow headers
   })
 );
 
